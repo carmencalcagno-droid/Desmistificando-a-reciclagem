@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desmistificando a reciclagem</title>
+<meta name="description" content="Oito vídeos curtos sobre os conceitos da Política Nacional de Resíduos Sólidos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf1ec;--surface:#fff;--ink:#15262b;--muted:#43575c;--line:#b9cbbf;--focus:#0a58ff;
+  --c1:#1f5fbf;--c2:#1d7f46;--c3:#7a4a26;--c4:#5f6b73;--c5:#c8312f;--c6:#9a7400;--c7:#c25e12;--c8:#6d3fa8;
+  --fs:1rem;color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1b1e;--surface:#182a2e;--ink:#e8f1ec;--muted:#a9bdb6;--line:#35504f;--focus:#7fb2ff;
+  --c1:#5b95f0;--c2:#4cc283;--c3:#c99266;--c4:#a3afb6;--c5:#f0716c;--c6:#f2cc3d;--c7:#f39a52;--c8:#b28ef0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1b1e;--surface:#182a2e;--ink:#e8f1ec;--muted:#a9bdb6;--line:#35504f;--focus:#7fb2ff;
+  --c1:#5b95f0;--c2:#4cc283;--c3:#c99266;--c4:#a3afb6;--c5:#f0716c;--c6:#f2cc3d;--c7:#f39a52;--c8:#b28ef0;color-scheme:dark}
+:root[data-contraste="alto"]{--bg:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--focus:#ffef00;
+  --c1:#ffef00;--c2:#ffef00;--c3:#ffef00;--c4:#ffef00;--c5:#ffef00;--c6:#ffef00;--c7:#ffef00;--c8:#ffef00;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{font-size:var(--fs);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.pular{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:30}
+.pular:focus{left:1rem;top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{padding:2.2rem 0 1rem}
+h1{font-size:clamp(2.3rem,8vw,4.6rem);line-height:.95;font-weight:800;letter-spacing:-.03em;margin:0 0 .9rem;max-width:12ch}
+.resumo{max-width:62ch;color:var(--muted);font-size:1.08rem;margin:0}
+.base{margin:.6rem 0 0;font-size:.95rem;color:var(--muted)}
+.ferramentas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+button{font:inherit;cursor:pointer}
+.ferramentas button,.modos button{font-size:.95rem;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.45rem .95rem;min-height:44px}
+[aria-pressed="true"]{border-color:var(--ink)!important;font-weight:600}
+
+/* ===== RODA ===== */
+main h2{font-size:1.5rem;margin:1.2rem 0 .2rem}
+.dica{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+.modos{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.roda{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto 2.5rem}
+.anel{position:absolute;inset:11%;border:3px dashed var(--line);border-radius:50%}
+.roda ol{list-style:none;margin:0;padding:0}
+.no{position:absolute;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;
+  border:5px solid var(--cor);background:var(--cor);overflow:hidden;transition:transform .2s}
+.no img{width:100%;height:100%;object-fit:cover;display:block}
+.no .num{position:absolute;right:4%;bottom:4%;min-width:1.9em;height:1.9em;border-radius:50%;background:var(--cor);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+:root[data-contraste="alto"] .no .num{color:#000}
+.no:hover,.no:focus-visible,.no.ativo{transform:translate(-50%,-50%) scale(1.12)}
+.no.visto::after{content:"✓";position:absolute;left:6%;top:6%;width:1.6em;height:1.6em;border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.centro{position:absolute;inset:27%;border-radius:50%;background:var(--surface);border:4px solid var(--cor,var(--line));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%}
+.centro .ep{font-weight:800;color:var(--cor);font-size:.9rem}
+.centro h3{margin:.1rem 0 .3rem;font-size:clamp(.95rem,3.2vw,1.35rem);line-height:1.15}
+.centro p{margin:0 0 .5rem;font-size:clamp(.72rem,2.2vw,.9rem);color:var(--muted);line-height:1.3}
+.centro button{background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:.4rem 1rem;min-height:40px}
+@media (max-width:420px){.centro p{display:none}}
+footer{border-top:2px solid var(--line);padding:1.5rem 0 2.5rem;font-size:.95rem}
+footer h2{font-size:1.3rem;margin:0 0 1rem}
+footer h3{font-size:.95rem;font-weight:600;color:var(--muted);margin:0 0 .3rem}
+footer p{margin:0 0 .5rem}
+.creditos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem 2rem;margin-bottom:1.2rem}
+.creditos > div > p:first-of-type{font-size:1.1rem;font-weight:600}
+.nota{color:var(--muted)}
+
+/* ===== PLAYER ===== */
+dialog{border:none;padding:0;width:min(900px,100%);max-height:100%;background:var(--surface);color:var(--ink);border-radius:18px;border-top:10px solid var(--cor)}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+.player{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:1.2rem;padding:1.2rem}
+.video{aspect-ratio:9/16;max-height:72vh;background:#000;border-radius:12px;overflow:hidden;width:100%}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.texto{display:flex;flex-direction:column;min-width:0}
+.topo{display:flex;justify-content:space-between;gap:1rem;align-items:start}
+.topo h2{margin:0;font-size:1.4rem;line-height:1.2}
+.ep2{font-weight:800;color:var(--cor);display:block}
+.fechar{background:none;border:2px solid var(--line);color:var(--ink);border-radius:50%;width:44px;height:44px;flex:none;font-size:1.5rem}
+details{border:2px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:1rem}
+.nav button,.nav a{background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:.55rem 1rem;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.nav a{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+@media (max-width:640px){
+  dialog{border-radius:0;height:100%}
+  .player{grid-template-columns:1fr;padding:1rem}
+  .video{max-height:60vh;width:auto;margin:0 auto;height:60vh}
+  .topo{order:-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#roda">Pular para os vídeos</a>
+
+<header class="wrap">
+  <h1>Desmistificando a reciclagem</h1>
+  <p class="resumo">A geração e a destinação de resíduos pedem reflexão e alternativas. Em 8 vídeos curtos, estudantes do Curso Técnico em Plásticos do IFSul explicam os conceitos da Lei e da Política Nacional de Resíduos Sólidos e como colocar a reciclagem em prática.</p>
+  <p class="base">Conteúdo baseado na Lei nº 12.305/2010, que institui a Política Nacional de Resíduos Sólidos (3ª edição).</p>
+  <div class="ferramentas" role="group" aria-label="Opções de acessibilidade">
+    <button id="bt-mais" type="button">A+ Aumentar texto</button>
+    <button id="bt-menos" type="button">A− Diminuir texto</button>
+    <button id="bt-contraste" type="button" aria-pressed="false">Alto contraste</button>
+    <button id="bt-tema" type="button" aria-pressed="false">Modo escuro</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Gire o ciclo</h2>
+  <p class="dica" id="dica">Cada círculo é um vídeo. Comece por onde quiser. No teclado, use as setas para girar entre os vídeos e Enter para assistir.</p>
+  <div class="modos" role="group" aria-label="Como seguir para o próximo vídeo">
+    <button type="button" data-modo="ordem" aria-pressed="true">Seguir a ordem sugerida</button>
+    <button type="button" data-modo="livre" aria-pressed="false">Próximo não assistido</button>
+    <button type="button" id="bt-sorte">Sortear um vídeo</button>
+  </div>
+  <div class="roda" id="roda">
+    <div class="anel" aria-hidden="true"></div>
+    <ol id="nos" aria-describedby="dica"></ol>
+    <div class="centro" id="centro" aria-hidden="true">
+      <span class="ep" id="c-ep"></span>
+      <h3 id="c-titulo"></h3>
+      <p id="c-conceito"></p>
+      <button type="button" id="c-assistir" tabindex="-1">Assistir</button>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap" aria-labelledby="creditos">
+  <h2 id="creditos">Créditos</h2>
+  <div class="creditos">
+    <div>
+      <h3>Produção dos vídeos</h3>
+      <p>Daniela Balhego Rosa<br>Valentina Victória Albuquerque da Silva</p>
+      <p class="nota">Estudantes do Curso Técnico em Plásticos do IFSul – Campus Sapucaia do Sul, 2026</p>
+    </div>
+    <div>
+      <h3>Concepção pedagógica, supervisão científica e revisão didática</h3>
+      <p>Profª Carmen Iara Walter Calcagno</p>
+    </div>
+  </div>
+  <p class="nota">Projeto de ensino “Desmistificando a reciclagem”. Instituto Federal de Educação, Ciência e Tecnologia Sul-rio-grandense (IFSul). Compartilhe com a sua comunidade.</p>
+</footer>
+
+<dialog id="player" aria-labelledby="p-titulo">
+  <div class="player">
+    <div class="video" id="p-video"></div>
+    <div class="texto">
+      <div class="topo">
+        <h2 id="p-titulo"><span class="ep2" id="p-ep"></span><span id="p-nome"></span></h2>
+        <button class="fechar" id="bt-fechar" type="button" aria-label="Fechar vídeo">×</button>
+      </div>
+      <p id="p-conceito"></p>
+      <details>
+        <summary>Transcrição e audiodescrição</summary>
+        <div id="p-transc"></div>
+      </details>
+      <div class="nav">
+        <button id="bt-ant" type="button">‹ Anterior</button>
+        <button id="bt-prox" type="button">Próximo ›</button>
+        <a id="p-link" href="#" target="_blank" rel="noopener">Abrir no YouTube</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<p class="sr" aria-live="polite" id="aviso"></p>
+
+<script>
+/* transcricao: texto falado + descrição do que aparece na tela. Use \n para separar parágrafos. */
+const VIDEOS = [
+  {id:"BPgKlZqiRBQ", titulo:"Política Nacional de Resíduos Sólidos", conceito:"Os marcos da lei federal e a cooperação entre sociedade, governo e empresas.", transcricao:""},
+  {id:"ngT8rYaZ9TE", titulo:"Ciclo de vida do produto", conceito:"As 4 fases: extração, fabricação, consumo e destinação final.", transcricao:""},
+  {id:"hpQQA3_m4_E", titulo:"Destinação x disposição final", conceito:"A diferença entre dar novo uso, como na reciclagem, e aterrar rejeitos sem utilidade.", transcricao:""},
+  {id:"Y3GYyfs-18o", titulo:"Resíduos x rejeitos", conceito:"Resíduos têm valor econômico; rejeitos esgotaram as possibilidades de aproveitamento.", transcricao:""},
+  {id:"FdNF8n_lgRE", titulo:"Ordem de prioridade", conceito:"Não geração, redução, reutilização, reciclagem, tratamento e disposição final.", transcricao:""},
+  {id:"DS_o3HboqnE", titulo:"Reciclar x reutilizar", conceito:"Reciclar transforma a matéria-prima; reutilizar dá novo uso ao objeto original.", transcricao:""},
+  {id:"o5IG1cZtuao", titulo:"Logística reversa", conceito:"O retorno de produtos pós-consumo, como eletrônicos, pilhas e pneus, aos fabricantes.", transcricao:""},
+  {id:"8L77cqDKPUU", titulo:"Responsabilidade compartilhada", conceito:"O dever conjunto de cidadãos, empresas e poder público na gestão dos resíduos.", transcricao:""}
+];
+const N = VIDEOS.length, $ = s => document.querySelector(s), raiz = document.documentElement;
+let atual = 0, foco = 0, modo = "ordem", vistos = [];
+try { vistos = JSON.parse(localStorage.getItem("dr-vistos")) || []; } catch(e) {}
+const salvar = () => { try { localStorage.setItem("dr-vistos", JSON.stringify(vistos)); } catch(e) {} };
+const cor = i => `var(--c${i+1})`;
+
+function montar(){
+  $("#nos").innerHTML = VIDEOS.map((v,i) => {
+    const a = (i / N) * 2 * Math.PI - Math.PI / 2;           // começa no topo, sentido horário
+    const x = 50 + 39 * Math.cos(a), y = 50 + 39 * Math.sin(a);
+    const visto = vistos.includes(i);
+    return `<li><button class="no${visto ? " visto" : ""}" type="button" data-i="${i}" tabindex="${i === foco ? 0 : -1}"
+      style="left:${x}%;top:${y}%;--cor:${cor(i)}"
+      aria-label="Vídeo ${i+1} de ${N}: ${VIDEOS[i].titulo}. ${VIDEOS[i].conceito}${visto ? " Já assistido." : ""}">
+      <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="num" aria-hidden="true">${i+1}</span></button></li>`;
+  }).join("");
+  mostrarCentro(foco);
+}
+
+function mostrarCentro(i){
+  const v = VIDEOS[i];
+  $("#centro").style.setProperty("--cor", cor(i));
+  $("#c-ep").textContent = `Vídeo ${i+1} de ${N}`;
+  $("#c-titulo").textContent = v.titulo;
+  $("#c-conceito").textContent = v.conceito;
+  document.querySelectorAll(".no").forEach(b => b.classList.toggle("ativo", +b.dataset.i === i));
+}
+
+function focar(i){
+  foco = (i + N) % N;
+  document.querySelectorAll(".no").forEach(b => b.tabIndex = +b.dataset.i === foco ? 0 : -1);
+  document.querySelector(`.no[data-i="${foco}"]`).focus();
+  mostrarCentro(foco);
+}
+
+function abrir(i){
+  atual = (i + N) % N; foco = atual;
+  const v = VIDEOS[atual], d = $("#player");
+  d.style.setProperty("--cor", cor(atual));
+  $("#p-ep").textContent = `Vídeo ${atual+1} de ${N}`;
+  $("#p-nome").textContent = v.titulo;
+  $("#p-conceito").textContent = v.conceito;
+  $("#p-transc").innerHTML = v.transcricao
+    ? v.transcricao.split("\n").map(t => `<p>${t}</p>`).join("") : "<p>Transcrição em preparação.</p>";
+  const origem = location.protocol.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
+  $("#p-video").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?cc_load_policy=1&cc_lang_pref=pt&hl=pt-BR&rel=0&playsinline=1${origem}"
+    title="Vídeo ${atual+1}: ${v.titulo}" referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`;
+  $("#p-link").href = `https://www.youtube.com/shorts/${v.id}`;
+  if (!vistos.includes(atual)) { vistos.push(atual); salvar(); }
+  if (!d.open) d.showModal();
+  $("#aviso").textContent = `Abrindo vídeo ${atual+1}: ${v.titulo}`;
+}
+
+function proximo(){
+  if (modo === "livre") {
+    for (let k = 1; k <= N; k++) { const j = (atual + k) % N; if (!vistos.includes(j)) return abrir(j); }
+    $("#aviso").textContent = "Você já assistiu todos os vídeos. Seguindo a ordem.";
+  }
+  abrir(atual + 1);
+}
+
+function fechar(){
+  $("#p-video").innerHTML = "";
+  $("#player").close();
+  montar(); focar(atual);
+}
+
+$("#nos").addEventListener("click", e => { const b = e.target.closest(".no"); if (b) abrir(+b.dataset.i); });
+$("#nos").addEventListener("mouseover", e => { const b = e.target.closest(".no"); if (b) mostrarCentro(+b.dataset.i); });
+$("#nos").addEventListener("focusin", e => { const b = e.target.closest(".no"); if (b) { foco = +b.dataset.i; mostrarCentro(foco); } });
+$("#nos").addEventListener("keydown", e => {
+  if (["ArrowRight","ArrowDown"].includes(e.key)) { e.preventDefault(); focar(foco + 1); }
+  if (["ArrowLeft","ArrowUp"].includes(e.key)) { e.preventDefault(); focar(foco - 1); }
+  if (e.key === "Home") { e.preventDefault(); focar(0); }
+  if (e.key === "End") { e.preventDefault(); focar(N - 1); }
+});
+$("#c-assistir").onclick = () => abrir(foco);
+$("#bt-sorte").onclick = () => {
+  const resta = [...Array(N).keys()].filter(i => !vistos.includes(i));
+  const lista = resta.length ? resta : [...Array(N).keys()];
+  abrir(lista[Math.floor(Math.random() * lista.length)]);
+};
+document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => {
+  modo = b.dataset.modo;
+  document.querySelectorAll("[data-modo]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("#bt-fechar").onclick = fechar;
+$("#player").addEventListener("cancel", e => { e.preventDefault(); fechar(); });
+$("#player").addEventListener("click", e => { if (e.target.id === "player") fechar(); });
+$("#bt-ant").onclick = () => abrir(atual - 1);
+$("#bt-prox").onclick = proximo;
+
+let fs = 1;
+try { fs = parseFloat(localStorage.getItem("dr-fs")) || 1; } catch(e) {}
+const aplicarFs = () => { raiz.style.setProperty("--fs", fs + "rem"); try { localStorage.setItem("dr-fs", fs); } catch(e) {} };
+$("#bt-mais").onclick = () => { fs = Math.min(1.6, +(fs + .1).toFixed(1)); aplicarFs(); };
+$("#bt-menos").onclick = () => { fs = Math.max(.9, +(fs - .1).toFixed(1)); aplicarFs(); };
+$("#bt-contraste").onclick = e => {
+  const on = raiz.dataset.contraste !== "alto";
+  on ? raiz.dataset.contraste = "alto" : delete raiz.dataset.contraste;
+  e.currentTarget.setAttribute("aria-pressed", on);
+};
+$("#bt-tema").onclick = e => {
+  const escuro = raiz.dataset.theme !== "dark";
+  raiz.dataset.theme = escuro ? "dark" : "light";
+  e.currentTarget.setAttribute("aria-pressed", escuro);
+};
+aplicarFs(); montar();
+</script>
+
+<!-- VLibras: tradução do texto da página para Libras (Governo Federal). Requer internet. -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch(e) {}</script>
+</body>
+</html>
