@@ -80,8 +80,6 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 .topo h2{margin:0;font-size:1.4rem;line-height:1.2}
 .ep2{font-weight:800;color:var(--cor);display:block}
 .fechar{background:none;border:2px solid var(--line);color:var(--ink);border-radius:50%;width:44px;height:44px;flex:none;font-size:1.5rem}
-details{border:2px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin:.6rem 0}
-summary{cursor:pointer;font-weight:600}
 .nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:1rem}
 .nav button,.nav a{background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:.55rem 1rem;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .nav a{background:transparent;color:var(--ink);border:2px solid var(--ink)}
@@ -154,10 +152,6 @@ summary{cursor:pointer;font-weight:600}
         <button class="fechar" id="bt-fechar" type="button" aria-label="Fechar vídeo">×</button>
       </div>
       <p id="p-conceito"></p>
-      <details>
-        <summary>Transcrição e audiodescrição</summary>
-        <div id="p-transc"></div>
-      </details>
       <div class="nav">
         <button id="bt-ant" type="button">‹ Anterior</button>
         <button id="bt-prox" type="button">Próximo ›</button>
@@ -170,16 +164,15 @@ summary{cursor:pointer;font-weight:600}
 <p class="sr" aria-live="polite" id="aviso"></p>
 
 <script>
-/* transcricao: texto falado + descrição do que aparece na tela. Use \n para separar parágrafos. */
 const VIDEOS = [
-  {id:"BPgKlZqiRBQ", titulo:"Política Nacional de Resíduos Sólidos", conceito:"Os marcos da lei federal e a cooperação entre sociedade, governo e empresas.", transcricao:""},
-  {id:"ngT8rYaZ9TE", titulo:"Ciclo de vida do produto", conceito:"As 4 fases: extração, fabricação, consumo e destinação final.", transcricao:""},
-  {id:"hpQQA3_m4_E", titulo:"Destinação x disposição final", conceito:"A diferença entre dar novo uso, como na reciclagem, e aterrar rejeitos sem utilidade.", transcricao:""},
-  {id:"Y3GYyfs-18o", titulo:"Resíduos x rejeitos", conceito:"Resíduos têm valor econômico; rejeitos esgotaram as possibilidades de aproveitamento.", transcricao:""},
-  {id:"FdNF8n_lgRE", titulo:"Ordem de prioridade", conceito:"Não geração, redução, reutilização, reciclagem, tratamento e disposição final.", transcricao:""},
-  {id:"DS_o3HboqnE", titulo:"Reciclar x reutilizar", conceito:"Reciclar transforma a matéria-prima; reutilizar dá novo uso ao objeto original.", transcricao:""},
-  {id:"o5IG1cZtuao", titulo:"Logística reversa", conceito:"O retorno de produtos pós-consumo, como eletrônicos, pilhas e pneus, aos fabricantes.", transcricao:""},
-  {id:"8L77cqDKPUU", titulo:"Responsabilidade compartilhada", conceito:"O dever conjunto de cidadãos, empresas e poder público na gestão dos resíduos.", transcricao:""}
+  {id:"BPgKlZqiRBQ", titulo:"Política Nacional de Resíduos Sólidos", conceito:"Os marcos da lei federal e a cooperação entre sociedade, governo e empresas."},
+  {id:"ngT8rYaZ9TE", titulo:"Ciclo de vida do produto", conceito:"As 4 fases: extração, fabricação, consumo e destinação final."},
+  {id:"hpQQA3_m4_E", titulo:"Destinação x disposição final", conceito:"A diferença entre dar novo uso, como na reciclagem, e aterrar rejeitos sem utilidade."},
+  {id:"Y3GYyfs-18o", titulo:"Resíduos x rejeitos", conceito:"Resíduos têm valor econômico; rejeitos esgotaram as possibilidades de aproveitamento."},
+  {id:"FdNF8n_lgRE", titulo:"Ordem de prioridade", conceito:"Não geração, redução, reutilização, reciclagem, tratamento e disposição final."},
+  {id:"DS_o3HboqnE", titulo:"Reciclar x reutilizar", conceito:"Reciclar transforma a matéria-prima; reutilizar dá novo uso ao objeto original."},
+  {id:"o5IG1cZtuao", titulo:"Logística reversa", conceito:"O retorno de produtos pós-consumo, como eletrônicos, pilhas e pneus, aos fabricantes."},
+  {id:"8L77cqDKPUU", titulo:"Responsabilidade compartilhada", conceito:"O dever conjunto de cidadãos, empresas e poder público na gestão dos resíduos."}
 ];
 const N = VIDEOS.length, $ = s => document.querySelector(s), raiz = document.documentElement;
 let atual = 0, foco = 0, modo = "ordem", vistos = [];
@@ -224,8 +217,6 @@ function abrir(i){
   $("#p-ep").textContent = `Vídeo ${atual+1} de ${N}`;
   $("#p-nome").textContent = v.titulo;
   $("#p-conceito").textContent = v.conceito;
-  $("#p-transc").innerHTML = v.transcricao
-    ? v.transcricao.split("\n").map(t => `<p>${t}</p>`).join("") : "<p>Transcrição em preparação.</p>";
   const origem = location.protocol.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
   $("#p-video").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?cc_load_policy=1&cc_lang_pref=pt&hl=pt-BR&rel=0&playsinline=1${origem}"
     title="Vídeo ${atual+1}: ${v.titulo}" referrerpolicy="strict-origin-when-cross-origin"
